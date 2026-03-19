@@ -1,0 +1,51 @@
+{
+  "name": "wooden-fish",
+  "version": "1.0.0",
+  "description": "桌面木鱼应用 - 功德+1",
+  "main": "./dist/main/main.js",
+  "scripts": {
+    "dev": "vite",
+    "build:renderer": "vite build",
+    "build:main": "esbuild electron/main.ts --bundle --platform=node --outfile=dist/main/main.js --format=cjs --external:electron",
+    "build:preload": "esbuild electron/preload.ts --bundle --platform=node --outfile=dist/main/preload.js --format=cjs --external:electron",
+    "build": "yarn build:renderer && yarn build:main && yarn build:preload",
+    "electron:dev": "concurrently \"VITE_CJS_IGNORE_WARNING=true vite\" \"wait-on http://localhost:5173 && electron --no-sandbox .\"",
+    "electron:build": "yarn build && electron-builder"
+  },
+  "dependencies": {
+    "vue": "^3.4.21",
+    "pinia": "^2.1.7"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.24",
+    "@vitejs/plugin-vue": "^5.0.4",
+    "concurrently": "^8.2.2",
+    "electron": "^29.1.0",
+    "electron-builder": "^24.13.3",
+    "esbuild": "^0.20.1",
+    "typescript": "^5.3.3",
+    "vite": "^5.1.4",
+    "vue-tsc": "^2.0.6",
+    "wait-on": "^7.2.0"
+  },
+  "build": {
+    "appId": "com.wooden-fish.app",
+    "productName": "木鱼",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*"
+    ],
+    "mac": {
+      "category": "public.app-category.lifestyle",
+      "icon": "public/icon.icns"
+    },
+    "win": {
+      "icon": "public/icon.ico"
+    },
+    "linux": {
+      "icon": "public/icon.png"
+    }
+  }
+}
